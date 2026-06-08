@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hand Slicer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header id="header">
+    <div class="logo">HAND<span>/</span>SLICER</div>
+    <div id="hud">
+      <div class="hud-item">SKOR <span class="val green" id="h-score">0</span></div>
+      <div class="hud-item">NYAWA <span class="val" id="h-lives">❤️❤️❤️❤️❤️</span></div>
+      <div class="hud-item">REKOR <span class="val gold" id="h-best">0</span></div>
+    </div>
+    <div id="cam-status">
+      <span class="dot-status" id="status-dot"></span>
+      <span id="status-text">Memuat...</span>
+    </div>
+  </header>
+
+  <main id="main">
+    <div id="game-wrap">
+      <!-- Kamera di belakang sebagai background -->
+      <video id="webcam" autoplay playsinline muted></video>
+      <!-- Canvas overlay untuk game + skeleton tangan -->
+      <canvas id="game-canvas" width="640" height="480"></canvas>
+    </div>
+  </main>
+
+  <div id="legend">
+    <div class="leg"><div class="dot g"></div> Sentuh orb hijau (+1)</div>
+    <div class="sep">|</div>
+    <div class="leg"><div class="dot r"></div> Hindari orb merah (-1 nyawa)</div>
+    <div class="sep">|</div>
+    <span>Tahan jari di tombol 1.5 detik</span>
+  </div>
+
+  <!-- MediaPipe dari CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  <script src="game.js"></script>
+</body>
+</html>
